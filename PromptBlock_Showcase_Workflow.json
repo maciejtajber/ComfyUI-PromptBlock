@@ -1,0 +1,229 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "DualCLIPLoader",
+      "pos": [100, 200],
+      "size": [280, 110],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [1, 2, 3, 4],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DualCLIPLoader"
+      },
+      "widgets_values": ["t5xxl_fp8_e4m3fn.safetensors", "clip_l.safetensors", "flux"]
+    },
+    {
+      "id": 2,
+      "type": "PromptBlock",
+      "pos": [430, 150],
+      "size": [310, 340],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        { "name": "clip", "type": "CLIP", "link": 1 },
+        { "name": "conditioning_in", "type": "CONDITIONING", "link": null },
+        { "name": "mask", "type": "MASK", "link": null }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [5],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": { "Node name for S&R": "PromptBlock" },
+      "widgets_values": [
+        "01_SUBJECT",
+        "high fashion editorial portrait of a woman, sculptural facial structure, calm neutral gaze, centered composition, 85mm lens",
+        true,
+        1.0,
+        "ADDITIVE",
+        0.0,
+        0.35,
+        "concat"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "PromptBlock",
+      "pos": [780, 150],
+      "size": [310, 340],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        { "name": "clip", "type": "CLIP", "link": 2 },
+        { "name": "conditioning_in", "type": "CONDITIONING", "link": 5 },
+        { "name": "mask", "type": "MASK", "link": null }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [6],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": { "Node name for S&R": "PromptBlock" },
+      "widgets_values": [
+        "02_STRUCTURE_WARDROBE",
+        "tailored architectural high-collar coat, brutalist minimalist tailoring, structured wool silhouette",
+        true,
+        1.0,
+        "ADDITIVE",
+        0.10,
+        0.55,
+        "concat"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "PromptBlock",
+      "pos": [1130, 150],
+      "size": [310, 340],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        { "name": "clip", "type": "CLIP", "link": 3 },
+        { "name": "conditioning_in", "type": "CONDITIONING", "link": 6 },
+        { "name": "mask", "type": "MASK", "link": null }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [7],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": { "Node name for S&R": "PromptBlock" },
+      "widgets_values": [
+        "03_SURFACE_MATERIAL",
+        "liquid chrome jewelry, mirror finish, polished reflective surfaces, realistic skin micropores",
+        true,
+        0.9,
+        "A_NORM",
+        0.35,
+        0.85,
+        "concat"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PromptBlock",
+      "pos": [1480, 150],
+      "size": [310, 340],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        { "name": "clip", "type": "CLIP", "link": 4 },
+        { "name": "conditioning_in", "type": "CONDITIONING", "link": 7 },
+        { "name": "mask", "type": "MASK", "link": null }
+      ],
+      "outputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [8],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": { "Node name for S&R": "PromptBlock" },
+      "widgets_values": [
+        "04_LIGHTING_GRADE",
+        "hard directional rim lighting, deep chiaroscuro shadows, cool tungsten key light, 35mm film grain texture",
+        true,
+        0.85,
+        "A_NORM",
+        0.60,
+        1.0,
+        "concat"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "FluxGuidance",
+      "pos": [1830, 200],
+      "size": [220, 90],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        { "name": "conditioning", "type": "CONDITIONING", "link": 8 }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [9],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": { "Node name for S&R": "FluxGuidance" },
+      "widgets_values": [3.5]
+    },
+    {
+      "id": 7,
+      "type": "KSampler",
+      "pos": [2100, 150],
+      "size": [270, 380],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        { "name": "model", "type": "MODEL", "link": null },
+        { "name": "positive", "type": "CONDITIONING", "link": 9 },
+        { "name": "negative", "type": "CONDITIONING", "link": null },
+        { "name": "latent_image", "type": "LATENT", "link": null }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [],
+          "shape": 3,
+          "slot_index": 0
+        }
+      ],
+      "properties": { "Node name for S&R": "KSampler" },
+      "widgets_values": [123456789, "randomize", 28, 1.0, "euler", "simple", 1.0]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "CLIP"],
+    [2, 1, 0, 3, 0, "CLIP"],
+    [3, 1, 0, 4, 0, "CLIP"],
+    [4, 1, 0, 5, 0, "CLIP"],
+    [5, 2, 0, 3, 1, "CONDITIONING"],
+    [6, 3, 0, 4, 1, "CONDITIONING"],
+    [7, 4, 0, 5, 1, "CONDITIONING"],
+    [8, 5, 0, 6, 0, "CONDITIONING"],
+    [9, 6, 0, 7, 1, "CONDITIONING"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
