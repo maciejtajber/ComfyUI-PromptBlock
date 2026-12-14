@@ -1,1 +1,1 @@
-torch>=2.0.0
+# PyTorch (torch>=2.0.0) is provided by the host ComfyUI environment.

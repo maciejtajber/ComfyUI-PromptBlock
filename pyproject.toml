@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-promptblock"
+description = "Discrete, step-scheduled semantic conditioning for Flux.1 in ComfyUI with vector normalization & spatial masking."
+version = "1.0.0"
+authors = [
+    { name = "Maciej Tajber", email = "maciej@tajber.pl" }
+]
+license = { text = "MIT" }
+# PyTorch (torch>=2.0.0) is provided by the host ComfyUI environment.
+dependencies = []
+readme = "README.md"
+
+[project.urls]
+Repository = "https://github.com/maciejtajber/ComfyUI-PromptBlock"
+Homepage = "https://github.com/maciejtajber/ComfyUI-PromptBlock"
+
+[tool.comfy]
+PublisherId = "maciejtajber"
+DisplayName = "ComfyUI-PromptBlock"
+Icon = ""
